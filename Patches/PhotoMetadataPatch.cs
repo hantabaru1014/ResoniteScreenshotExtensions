@@ -109,7 +109,7 @@ public partial class ResoniteScreenshotExtensions : ResoniteMod
                                     (srcExt == ".png" && dstExt == ".png") ||
                                     (srcExt == ".webp" && dstExt == ".webp");
 
-                if (formatsMatch)
+                if (formatsMatch && !(format == ImageFormat.WEBP && LossyWebpKey.Value))
                 {
                     if (shouldSaveMetadata)
                     {
