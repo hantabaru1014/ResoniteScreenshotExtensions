@@ -11,6 +11,9 @@ A [ResoniteModLoader](https://github.com/resonite-modding-group/ResoniteModLoade
 - Selectable image formats: JPEG, WEBP, PNG
 - Save webp as lossy (default is lossless. By saving as lossy, you can get a smaller file size and alpha than jpeg with the same image quality)
 - Speed up PNG and improve JPEG quality
+- Limit the resolution of photos auto-saved to inventory (`InventoryPhotoMaxHeight`)
+    - Photos saved to your PC and photos spawned in the world keep the capture resolution, so you can capture at a high resolution while saving inventory storage.
+    - It only applies to photos auto-saved by Resonite's "Photo Autosave Path" setting (including "Save" from the photo's context menu). Photos saved to inventory in other ways keep the capture resolution.
 - Discord webhook integration (you can find in settings)
 ![Discord webhook integration](https://github.com/user-attachments/assets/ca3c2996-0259-4ee1-a4f6-82496aabd892)
 

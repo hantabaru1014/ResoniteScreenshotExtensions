@@ -8,7 +8,7 @@ public partial class ResoniteScreenshotExtensions : ResoniteMod
 {
     public override string Name => "ResoniteScreenshotExtensions";
     public override string Author => "hantabaru1014";
-    public override string Version => "2.3.0";
+    public override string Version => "2.4.0";
     public override string Link => "https://github.com/hantabaru1014/ResoniteScreenshotExtensions";
 
     [AutoRegisterConfigKey]
@@ -35,6 +35,9 @@ public partial class ResoniteScreenshotExtensions : ResoniteMod
     [AutoRegisterConfigKey]
     public static readonly ModConfigurationKey<bool> DigFolderWhenSavingKey =
         new ModConfigurationKey<bool>("DigFolderWhenSaving", "Dig the folder by month and date when saving", () => true);
+    [AutoRegisterConfigKey]
+    public static readonly ModConfigurationKey<int> InventoryPhotoMaxHeightKey =
+        new ModConfigurationKey<int>("InventoryPhotoMaxHeight", "Max height (px) of photos auto-saved to inventory. Photos saved to PC keep the original resolution (0 = disabled)", () => 0);
     [AutoRegisterConfigKey]
     public static readonly ModConfigurationKey<string> DiscordWebhookUrlKey =
         new ModConfigurationKey<string>("DiscordWebhookUrl", "Discord Webhook URL", () => "");
