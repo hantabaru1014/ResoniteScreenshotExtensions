@@ -213,11 +213,6 @@ public partial class ResoniteScreenshotExtensions : ResoniteMod
                     throw;
                 }
             }
-
-            if (_config != null && _config.GetValue(DiscordWebhookAutoUploadKey) && (_config.GetValue(DiscordWebhookUrlKey) ?? "").Length > 0)
-            {
-                PostToDiscord(metadata, srcPath);
-            }
         }
 
         [HarmonyPrefix]
@@ -377,6 +372,12 @@ public partial class ResoniteScreenshotExtensions : ResoniteMod
             finally
             {
                 _fileSemaphore.Release();
+            }
+
+            // SaveImage は高速コピー時に早期 return するため、自動アップロードは保存経路に関係なくここで行う
+            if (_config?.GetValue(DiscordWebhookAutoUploadKey) ?? false)
+            {
+                PostToDiscord(metadata, tmpPath);
             }
             return true;
         }
